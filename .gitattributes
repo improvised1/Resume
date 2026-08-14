@@ -1,0 +1,14 @@
+# Line endings are normalized to LF in the repository and converted on
+# checkout to whatever the platform wants. This makes that explicit rather
+# than depending on each machine's core.autocrlf setting.
+* text=auto
+
+# Never apply line-ending conversion to these. Git's binary detection is a
+# heuristic -- it looks for a NUL byte in the first 8000 bytes -- and the
+# committed PDFs are the deliverable, so a mangled one would not surface
+# until someone opened it.
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
