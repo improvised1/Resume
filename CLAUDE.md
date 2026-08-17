@@ -7,6 +7,8 @@ documents and performance reviews.
 git_ignore/            # source material, never committed
 resume/                # the resume itself -- see resume/CLAUDE.md
 supporting_material/   # job_history.md, hand-written role history (tracked)
+algorithms_review/     # interview-prep reference, published as Artifacts
+                       #   -- see algorithms_review/CLAUDE.md
 ```
 
 ## Achievement documents
