@@ -1,0 +1,75 @@
+<meta charset="utf-8">
+<title>Damon Cestaro — Resume</title>
+<link rel="stylesheet" href="resume.css">
+
+<header class="masthead">
+  <h1>Damon Cestaro</h1>
+  <p class="tagline">Software Engineer</p>
+  <p class="contact">
+    <span>540-277-7369</span>
+    <span>damoncestaro@gmail.com</span>
+    <span>Arlington, VA</span>
+  </p>
+</header>
+
+<section>
+  <h2>Work Experience</h2>
+
+  <article class="job">
+    <div class="entry">
+      <span class="org">Team Alpha Centauri: Audience Segmentation</span>
+      <span class="dates">06/2023 &ndash; Present</span>
+    </div>
+    <p class="blurb">Allow defining custom target audiences for personalized messaging, feature flags, and more</p>
+    <h3 class="role">Capital One &mdash; Team Alpha Centauri &mdash; Senior &rarr; Principal Associate</h3>
+    <ul>
+      <li>Proposed, championed, and delivered a complex refactor that persists only new data from each batch upload, reducing team costs by 90% — $220K per year.</li>
+      <li>Identified an opportunity to enable parallelization on batch file processing with no new feature work, researched and confirmed the service was already idempotent, reducing average file processing times from 40m to 10m.</li>
+      <li>Led design and development of Segments API, making segmentation data available throughout Capital One, and migrating the previous direct db-read consumer onto the API.</li>
+      <li>Given under two months to support a critical new feature-flag use case: retrofitted five ID types into an ecosystem that had no concept of them, load-tested and scaled services 16x (300 to 5,000 TPS), devised a low-priority queue to process the three-day data migration during natural downtime without user impact, and as a fast follow added partial add/remove updates.</li>
+      <li>Migrated all team infrastructure to new AWS accounts with no traffic disruption, by exploiting existing properties of our services (replicable batch files, duplicate Kafka delivery) to mirror live traffic onto both.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="entry">
+      <span class="org">Team Envoy: Personalized Messaging</span>
+      <span class="dates">08/2021 &ndash; 06/2023</span>
+    </div>
+    <p class="blurb">Provide key qualifiers to allow for targeted messaging across the Capital One Frontend Services</p>
+    <h3 class="role">Capital One &mdash; Team Envoy &mdash; Associate &rarr; Senior Associate</h3>
+    <ul>
+      <li>Updated all 4 team APIs to newest Capital One standards: Designed and implemented automated test suites, migrated to managed pipelines, added PROD incident alerts, increased unit test coverage to 80%. Unlocked daytime PROD releases and dramatically reduced release incidents.</li>
+      <li>Designed and launched real-time segmentation, allowing for sub-200ms audience updates alongside the existing 10-60m batch updates, and unlocking new messaging use cases within Capital One.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="entry">
+      <span class="org">Team Abra: iOS Mobile Account Experience</span>
+      <span class="dates">08/2020 &ndash; 08/2021</span>
+    </div>
+    <p class="blurb">Manage the account tiles and supporting resources for the Capital One Mobile App</p>
+    <h3 class="role">Capital One &mdash; Team Abra &mdash; Associate</h3>
+    <ul>
+      <li>Sole iOS developer for Account Display Options plugin: Delivered component to handle account tile reordering, nicknames, and color customizations effectively solo as a fresh out of college engineer on an overstretched team.</li>
+      <li>Emergency knowledge transfer: As the last remaining iOS dev 1 month before rotating off the team, quickly trained up new developers on our tech stack and ongoing projects to maintain the team.</li>
+    </ul>
+  </article>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <span><strong>University of Virginia,</strong> Charlottesville, VA</span>
+    <span class="dates">2016 &ndash; 2020</span>
+  </div>
+  <p class="degree">Bachelor of Science &mdash; Computer Science</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <p class="skills"><strong>Languages and Frameworks</strong>: Java, Spring Boot, Python, Apache Spark, SQL, Swift.</p>
+  <p class="skills"><strong>Data and Infrastructure</strong>: AWS (Lambda, SQS, Batch, EC2, S3, DynamoDB), Databricks.</p>
+  <p class="skills"><strong>Engineering Practice</strong>: Distributed systems design, performance testing, cost optimization.</p>
+</section>

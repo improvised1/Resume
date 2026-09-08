@@ -1,0 +1,72 @@
+<meta charset="utf-8">
+<title>Damon Cestaro — Resume</title>
+<link rel="stylesheet" href="resume.css">
+
+<header class="masthead">
+  <h1>Damon Cestaro</h1>
+  <p class="tagline">Principal Software Engineer</p>
+  <p class="contact">
+    <span>540-277-7369</span>
+    <span>damoncestaro@gmail.com</span>
+  </p>
+</header>
+
+<section>
+  <h2>Work Experience</h2>
+
+  <article class="job">
+    <div class="entry">
+      <span class="org">Customer Segmentation Platform</span>
+      <span class="dates">06/2023 &ndash; Present</span>
+    </div>
+    <p class="blurb">Company-wide segmentation service: the audience lists that gate marketing messages and feature flags across Capital One&rsquo;s apps</p>
+    <h3 class="role">Capital One &mdash; Senior Associate &rarr; Principal Associate <span class="gloss">(Senior &rarr; Principal Software Engineer)</span></h3>
+    <ul>
+      <li>Designed and shipped a differential-write system for the batch segment loader &mdash; comparing uploads to write only changed rows instead of re-writing tens of millions of near-identical records &mdash; cutting database cost 90%, $18K/month and $216K/year.</li>
+      <li>Onboarded Capital One&rsquo;s feature-flag platform on a sub-two-month deadline, releasing a week early: added multi-ID-type support to a single-ID system and scaled the segments API from 300 to 5,000 TPS, routing the multi-day data backload through a low-priority AWS Batch queue so customers saw no impact.</li>
+      <li>Proposed and implemented parallelization of the batch segment loader, cutting average file processing from 40 to 10 minutes and eliminating a 90-minute worst case &mdash; clearing the blocker to 3&ndash;5x traffic growth from two upcoming platform migrations.</li>
+      <li>Led design and development of a new Segments API, replacing a consumer&rsquo;s direct database reads with a service any team can call, and directed the team&rsquo;s implementation.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="entry">
+      <span class="org">Personalization Delivery Services</span>
+      <span class="dates">08/2021 &ndash; 06/2023</span>
+    </div>
+    <p class="blurb">Four APIs bridging campaign creation to the customer apps &mdash; context aggregation, message routing, and content resolution</p>
+    <h3 class="role">Capital One &mdash; Associate &rarr; Senior Associate <span class="gloss">(Software Engineer &rarr; Senior Software Engineer)</span></h3>
+    <ul>
+      <li>Led release certification of all four team APIs &mdash; built the automated test suite from scratch, raised unit coverage from under 50% to 80%, migrated to managed pipelines &mdash; sharply reducing release incidents and earning the team daytime release privileges.</li>
+      <li>Designed and launched real-time segmentation (Kafka &rarr; SQS &rarr; Lambda &rarr; DynamoDB), taking segment updates from a 10&ndash;60 minute batch delay to under 200ms and unlocking a new company use case.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="entry">
+      <span class="org">Mobile Account Experience</span>
+      <span class="dates">08/2020 &ndash; 08/2021</span>
+    </div>
+    <p class="blurb">iOS and Android development for the Capital One mobile app&rsquo;s account homepage and display settings</p>
+    <h3 class="role">Capital One &mdash; Associate <span class="gloss">(Software Engineer)</span></h3>
+    <ul>
+      <li>Sole iOS developer for Account Display Options as a first-year engineer; rebuilt account reordering, nicknames, and color customization in Swift onto the app&rsquo;s new plugin architecture and shipped it effectively solo.</li>
+    </ul>
+  </article>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <span><strong>University of Virginia,</strong> Charlottesville, VA</span>
+    <span class="dates">2016 &ndash; 2020</span>
+  </div>
+  <p class="degree">Bachelor of Science &mdash; Computer Science</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <p class="skills"><strong>Languages and Frameworks</strong>: Java 17, Spring Boot, Python, Apache Spark, SQL, Swift.</p>
+  <p class="skills"><strong>Data and Infrastructure</strong>: AWS (Lambda, SQS, Batch, EC2, S3), Kafka, DynamoDB, PostgreSQL, Redis, Databricks, Snowflake, Docker, Jenkins, Splunk.</p>
+  <p class="skills"><strong>Practice</strong>: Distributed systems design, performance testing and capacity planning, cost optimization, technical leadership.</p>
+</section>
