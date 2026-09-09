@@ -1,0 +1,225 @@
+/* ---------------------------------------------------------------
+   Resume stylesheet.
+
+   Sizes are in points (pt) so they map 1:1 onto the printed page.
+   Unlike v0/000, nothing here is measured off a reference image --
+   every value is a chosen one, from a small scale:
+
+     type     9 / 9.5 / 10 / 11 / 13 / 24 pt
+     spacing  3pt grid -- 3 / 6 / 9 / 12 / 18 pt, nothing between
+     leading  1.4 body, 1.2 headings and single-line rows
+
+   Tightened from v0/011 to bring the page back to one sheet. Three
+   values had drifted off the 3pt grid the scale above declares --
+   h2 margin-top 10pt, entry gaps 8pt, ul margin-top 4pt -- and were
+   snapped down to 9 / 6 / 3. That recovered most of a line; the page
+   margin below closes the rest. Type, leading, and the 2pt bullet gap
+   are untouched, so the tightening is in the whitespace between
+   blocks, not in the text.
+
+   Palette: accent #85200C carried over from v0/000; the greys are
+   new. Body copy is #333 and dates are grey, so weight on the page
+   follows importance -- v0/000 had that backwards, with pure-black
+   dates against grey achievements.
+
+   Edit content in resume.html; edit appearance here.
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../../shared/fonts/Roboto-Variable.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("../../shared/fonts/Roboto-Italic-Variable.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+:root {
+  --accent:  #85200C;   /* name, section headings, bullet markers */
+  --heading: #1A1A1A;   /* employer and school names */
+  --ink:     #333333;   /* body copy */
+  --muted:   #6E6E6E;   /* dates, contact line, company blurbs */
+  --rule:    #CCCCCC;   /* hairline under section headings */
+
+  /* Bullet hanging indent: text is inset by this much and the marker
+     hangs back out to the left margin. Used twice, as a matched pair. */
+  --bullet-indent: 14pt;
+}
+
+/* Side margins stay 0.75in -- they set the measure, and changing them
+   would reflow every line. Only the vertical trim moved. */
+@page {
+  size: letter;
+  margin: 0.45in 0.75in;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+  color: var(--ink);
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Screen-only page simulation; @page governs the actual PDF. The desk
+   colour lives here rather than on a bare html rule -- unscoped, it
+   paints every printed page too. */
+@media screen {
+  html { background: #f4f4f4; }
+
+  body {
+    width: 8.5in;
+    height: 11in;          /* fixed, not min-height, so overflow is visible */
+    margin: 24px auto;
+    padding: 0.5in 0.75in;
+    box-shadow: 0 2px 12px rgba(0,0,0,.18);
+  }
+}
+
+/* ----------------------------- masthead ----------------------- */
+
+h1 {
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.tagline {
+  font-size: 13pt;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-top: 3pt;
+}
+
+.contact {
+  font-size: 9pt;
+  line-height: 1.2;
+  color: var(--muted);
+  margin-top: 6pt;
+}
+
+.contact span + span::before {
+  content: "\2022";
+  margin: 0 0.5em;
+}
+
+/* ----------------------------- sections ----------------------- */
+
+/* The rule belongs to the heading: tight underneath it, with the
+   gap below separating heading-plus-rule from the content. */
+h2 {
+  font-size: 10pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-top: 9pt;
+  padding-bottom: 3pt;
+  border-bottom: 0.5pt solid var(--rule);
+  margin-bottom: 6pt;
+}
+
+/* ----------------------------- entries ------------------------ */
+
+/* Employer/school on the left, dates hard right. Flex keeps the
+   source order intact so PDF text extraction reads correctly. */
+/* The row is regular weight; the employer or school name inside it is
+   bold. Jobs mark that name with .org, the one-line roles and the
+   education entry mark it with <strong> -- both get the same treatment,
+   so no entry needs a special case. */
+.entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18pt;
+  font-size: 11pt;
+  line-height: 1.2;
+}
+
+.org,
+.entry strong {
+  font-weight: 700;
+  color: var(--heading);
+}
+
+/* Gaps between entries. The first entry in a section takes its
+   spacing from the heading's margin-bottom, so nothing here needs a
+   :first-child exception. */
+.job + .job,
+.job + .entry,
+.entry + .entry { margin-top: 6pt; }
+
+.entry.condensed + .entry.condensed { margin-top: 6pt; }
+
+.dates {
+  font-size: 10pt;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.blurb {
+  font-size: 9.5pt;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--muted);
+  margin-top: 3pt;
+}
+
+.role {
+  font-size: 10pt;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-top: 3pt;
+}
+
+/* The C1 internal ladder name carries the promotion story; the
+   industry-standard title rides along in lighter weight so an outside
+   reader can place the level without the line reading as two titles. */
+.gloss {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ----------------------------- bullets ------------------------ */
+
+ul {
+  list-style: none;
+  margin-top: 3pt;
+  padding-left: var(--bullet-indent);
+}
+
+li { position: relative; }
+
+li + li { margin-top: 2pt; }
+
+li::before {
+  content: "\2022";
+  position: absolute;
+  left: calc(-1 * var(--bullet-indent));
+  color: var(--accent);
+}
+
+/* ----------------------------- education / skills ------------- */
+
+.degree { margin-top: 3pt; }
+
+.skills + .skills { margin-top: 3pt; }
+
+.skills strong { color: var(--heading); }
+
+/* ----------------------------- pagination --------------------- */
+
+.job, .entry, li { break-inside: avoid; }
+h2 { break-after: avoid; }
+.entry, .blurb, .role { break-after: avoid; }
